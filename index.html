@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTI</title>
+    
+    <link rel="shortcut icon" href="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=32&h=32&fit=crop&q=80" type="image/x-icon">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE DESIGN & RESET (Paleta de Azuis Premium)
+           ========================================================================== */
+        :root {
+            --primary: #0052FF;       /* Azul Elétrico VTI */
+            --primary-dark: #003NB8;  /* Azul Escuro para Hover */
+            --bg-dark: #0A0F1D;       /* Fundo Quase Preto/Azulado */
+            --bg-card: #131A2E;       /* Fundo dos Cards */
+            --text-main: #F4F6FA;     /* Texto Principal */
+            --text-muted: #8F9CAE;    /* Texto Secundário */
+            --transition: cubic-bezier(0.25, 1, 0.5, 1); /* Transição suave premium */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Utilitários de Layout */
+        .container {
+            width: 100%;
+            padding: 0 24px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        /* Botões Interativos */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.4s var(--transition);
+            cursor: pointer;
+            border: none;
+            width: 100%; /* Mobile First */
+        }
+
+        .btn:hover, .btn:active {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 82, 255, 0.2);
+        }
+
+        /* ==========================================================================
+           2. TELA DE INÍCIO (Hero - Vídeo Fullscreen e Trava de Scroll)
+           ========================================================================== */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        /* Placeholder em vídeo usando um background abstrato escuro do Pexels */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.35) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,15,29,0.2), var(--bg-dark));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-logo {
+            font-size: 5.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: white;
+            line-height: 1;
+            margin-bottom: 10px;
+            animation: pulseLogo 3s ease-in-out infinite;
+        }
+
+        .hero-logo span {
+            color: var(--primary);
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Indicador para forçar a descida (Scroll Indicator) */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .scroll-indicator i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            animation: bounce 2s infinite;
+        }
+
+        /* ==========================================================================
+           3. PROSPECÇÃO (Gancho de Vendas)
+           ========================================================================== */
+        #prospeccao {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+        }
+
+        .pitch-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--primary);
+            padding: 30px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 30px;
+        }
+
+        .pitch-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================================================
+           4. CONHEÇA NOSSO TRABALHO A FUNDO (Pilares/Diferenciais)
+           ========================================================================== */
+        .work-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .work-card {
+            background: var(--bg-card);
+            padding: 30px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s var(--transition), border-color 0.3s ease;
+        }
+
+        /* Interatividade tátil e mouse sutil */
+        .work-card:hover, .work-card:active {
+            transform: translateY(-5px);
+            border-color: rgba(0, 82, 255, 0.4);
+        }
+
+        .work-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .work-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .work-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. PROJETOS (Portfólio Vitrine)
+           ========================================================================== */
+        .portfolio-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            filter: grayscale(0%);
+        }
+
+        .portfolio-info {
+            padding: 24px;
+        }
+
+        .portfolio-tag {
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* ==========================================================================
+           6. ORIGEM DA VTI (História)
+           ========================================================================== */
+        .history-text {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           7. INTEGRANTES
+           ========================================================================== */
+        .team-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .team-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .team-card span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .team-social a:hover {
+            color: var(--primary);
+        }
+
+        /* ==========================================================================
+           8. ÁREA DE ATENDIMENTO & LOCALIZAÇÃO
+           ========================================================================== */
+        .coverage-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .coverage-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .coverage-list i {
+            color: var(--primary);
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg) brightness(95%); /* Mapa em Dark Mode */
+        }
+
+        /* ==========================================================================
+           9. CONTATOS (Canais Diretos)
+           ========================================================================== */
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-whatsapp {
+            background: #075E54;
+        }
+        .btn-whatsapp:hover, .btn-whatsapp:active {
+            background: #043e37;
+            box-shadow: 0 10px 20px rgba(7, 94, 84, 0.2);
+        }
+
+        .btn-email {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-email:hover, .btn-email:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #060912;
+        }
+
+        /* ==========================================================================
+           10. ANIMAÇÕES & MEDIA QUERIES (Responsivo/Desktop)
+           ========================================================================== */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes pulseLogo {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(0.98); }
+        }
+
+        /* Ajustes para telas maiores (Desktop) */
+        @media (min-width: 768px) {
+            .container { max-width: 1100px; padding: 0 40px; }
+            .section-title { font-size: 2.75rem; }
+            .hero-logo { font-size: 9rem; }
+            .btn { width: auto; }
+            
+            .work-grid { grid-template-columns: repeat(3, 1fr); }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(3, 1fr); }
+            
+            .location-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                align-items: center;
+            }
+            .contact-channels { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <video class="video-bg" autoplay loop muted playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-27739-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-logo">VTI<span>.</span></h1>
+            <p class="hero-tagline">Engenharia digital e interfaces de alto impacto.</p>
+        </div>
+
+        <a href="#prospeccao" class="scroll-indicator" id="scrollBtn">
+            <span>Explore</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <section id="prospeccao">
+        <div class="container">
+            <h2 class="section-title">Seu negócio merece <span>escala</span></h2>
+            <p class="section-subtitle">Por que continuar perdendo clientes para concorrentes com plataformas mais rápidas e atraentes?</p>
+            
+            <div class="pitch-card">
+                <h3>Desenvolvemos software sob medida para eliminar gargalos.</h3>
+                <p class="history-text">Seja automatizando tarefas internas que hoje te fazem perder horas de trabalho, ou criando páginas de alta conversão para injetar tração em suas vendas. Nós trazemos a tecnologia; você colhe os resultados.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="funcionalidades">
+        <div class="container">
+            <h2 class="section-title">O que fazemos<span>.</span></h2>
+            <p class="section-subtitle">Soluções modulares focadas em desempenho, usabilidade e faturamento.</p>
+            
+            <div class="work-grid">
+                <div class="work-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>One-Pages de Impacto</h3>
+                    <p>Páginas únicas institucionais planejadas estrategicamente para guiar o usuário diretamente para a conversão.</p>
+                </div>
+                <div class="work-card">
+                    <i class="fa-solid fa-robot"></i>
+                    <h3>Automação Web</h3>
+                    <p>Sistemas internos inteligentes que eliminam tarefas repetitivas e integram suas ferramentas de trabalho cotidianas.</p>
+                </div>
+                <div class="work-card">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Hardware & Setup</h3>
+                    <p>Dimensionamento e montagem de infraestrutura local e computadores focados na máxima performance operacional da sua equipe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <div class="container">
+            <h2 class="section-title">Projetos <span>Recentes</span></h2>
+            <p class="section-subtitle">Uma amostra do nosso ecossistema de desenvolvimento e interfaces.</p>
+            
+            <div class="portfolio-grid">
+                <a href="https://ustar-jewelry.vercel.app/" target="_blank" style="text-decoration:none; color:inherit;">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80" alt="Painel Administrativo" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <span class="portfolio-tag">Web Design / One-Page</span>
+                            <h3>USTAR</h3>
+                            <p class="history-text" style="font-size:0.9rem; margin-top:5px;">É uma landing page de alta costura para uma joalheria de luxo (UStar), destacando coleções exclusivas de diamantes e peças sob medida com uma estética visual refinada e minimalista.</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://aesthetique-dentistry.vercel.app/" target="_blank" style="text-decoration:none; color:inherit;">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1510519138101-570d1dca3d66?w=600&auto=format&fit=crop&q=80" alt="Landing Page Premium" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <span class="portfolio-tag">Web Design / One-Page</span>
+                            <h3>AESTHETIQUE</h3>
+                            <p class="history-text" style="font-size:0.9rem; margin-top:5px;">É uma landing page institucional de uma clínica odontológica premium (Aesthetique), focada em tratamentos estéticos e implantes de alta performance com atendimento exclusivo e estrutura de luxo.</p>
+                    </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="origem">
+        <div class="container">
+            <h2 class="section-title">A Origem da <span>VTI</span></h2>
+            <p class="section-subtitle">Ideais sólidos geram códigos eficientes.</p>
+            <div style="max-width: 700px;">
+                <p class="history-text">A VTI nasceu da inconformidade com o mercado tradicional de desenvolvimento. Percebemos que as empresas não precisavam apenas de "um site corporativo", mas sim de ferramentas que gerassem inteligência de processos e valor real de marca.</p>
+                <p class="history-text">Unindo a paixão por arquitetura de hardware de ponta e desenvolvimento de software limpo, estruturamos uma operação focada no ecossistema mobile-first, garantindo velocidade máxima nas telas onde seus clientes passam 90% do tempo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao">
+        <div class="container">
+            <h2 class="section-title">Nossa <span>Atuação</span></h2>
+            <p class="section-subtitle">Estrutura física e atendimento globalizado.</p>
+            
+            <div class="location-split">
+                <div>
+                    <ul class="coverage-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Atendimento Presencial: Grande São Paulo e Região</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Desenvolvimento Remoto: Operação para todo o Brasil</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Consultoria Técnica Integrada via canais digitais</li>
+                    </ul>
+                    <p class="history-text" style="font-size:0.95rem; margin-bottom:30px;">Sediados estrategicamente no coração de Guarulhos/SP, prontos para reuniões presenciais e suporte de infraestrutura ágil.</p>
+                </div>
+                
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58563.83786221443!2d-46.566191299999994!3d-23.451433299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce36b4458315dd%3A0x6335128038b1f5e8!2sGuarulhos%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" style="background: #0d1527;">
+        <div class="container">
+            <h2 class="section-title">Inicie o seu <span>Projeto</span></h2>
+            <p class="section-subtitle">Escolha o canal de sua preferência. Respondemos prontamente.</p>
+            
+            <div class="contact-channels">
+                <a href="https://wa.me/11949482007?text=Olá%20VTI,%20gostaria%20de%20solicitar%20um%20orçamento!" target="_blank" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Fale via WhatsApp
+                </a>
+                <a href="mailto:joka22092008@gmail.com?subject=Solicitação%20de%20Orçamento%20-%20Web" class="btn btn-email">
+                    <i class="fa-solid fa-envelope"></i> Enviar E-mail
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 VTI Soluções Tecnológicas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Controle de visualização da tela inicial (Forçar descida de tela)
+         */
+        const scrollBtn = document.getElementById('scrollBtn');
+        
+        scrollBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetSection = document.querySelector('#prospeccao');
+            
+            // Força a rolagem exata até o elemento de gancho comercial
+            window.scrollTo({
+                top: targetSection.offsetTop,
+                behavior: 'smooth'
+            });
+        });
+
+        /**
+         * Interatividade Sutil ao Toque/Mouse para Dispositivos Mobile First
+         * Adiciona feedback tátil instantâneo nas listas e elementos clicáveis
+         */
+        const cards = document.querySelectorAll('.work-card, .portfolio-item, .team-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
